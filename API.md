@@ -5,8 +5,9 @@ GET /users
 ```
 
 * Request
+```
 N/A
-
+```
 * Response
 ```json
 SUCCESS
@@ -124,7 +125,9 @@ DELETE /users/:user-id
 ```
 
 * Request
+```
 N/A
+```
 
 * Response
 ```json
@@ -156,7 +159,10 @@ GET /users/:user-id/terminals
 ```
 
 * Request
+
+```
 N/A
+```
 
 * Response
 ```json
@@ -260,7 +266,10 @@ GET /terminals
 ```
 
 * Request
+
+```
 N/A
+```
 
 * Response
 ```json
@@ -371,7 +380,10 @@ DELETE /terminals/:terminal-id
 ```
 
 * Request
+
+```
 N/A
+```
 
 * Response
 ```json
@@ -404,7 +416,10 @@ GET /logs
 ```
 
 * Request
+
+```
 N/A
+```
 
 * Response
 ```json
@@ -428,5 +443,136 @@ SUCCESS
       }
     ]
   }
+}
+```
+
+## 생성
+```http
+DELETE /logs
+```
+
+* Request
+```json
+{
+	"logs": [1]
+}
+```
+
+* Response
+```json
+SUCCESS
+{
+  "code": 200,
+  "message": "OK",
+  "result": {}
+}
+```
+```json
+FAIL
+- 특정 값이 들어오지 않은 경우
+{
+  "code": 400,
+  "message": "some value is invalid"
+}
+
+- logs에 number가 아닌 값이 들어있는 경우
+{
+  "code": 400,
+  "message": "logId is NaN"
+}
+```
+
+# 인증
+## 터미널 인증
+```http
+POST /auth/terminal
+```
+
+* Request
+```json
+{
+	"terminalNumber": "000006",
+	"serialNumber": "1234567890a"
+}
+```
+
+* Response
+```json
+SUCCESS
+{
+  "code": 200,
+  "message": "OK",
+  "result": {}
+}
+```
+```json
+FAIL
+- 특정 값이 들어오지 않은 경우
+{
+  "code": 400,
+  "message": "some value is invalid"
+}
+
+- serialNumber를 가진 유저가 없을 경우
+{
+  "code": 404,
+  "message": "The user does not exist"
+}
+
+- terminalNumber를 가진 유저가 없을 경우
+{
+  "code": 404,
+  "message": "The terminal does not exist"
+}
+
+- 유저가 해당 터미널에 대한 권한이 없을 경우
+{
+  "code": 403,
+  "message": "The user(2) does not have grant for terminal(5)"
+}
+```
+
+# 관리자
+## 생성
+```http
+POST /admin
+```
+
+* Request
+```json
+{
+	"email": "admin@gatepass.com",
+	"password": "xxxxxxx"
+}
+```
+
+* Response
+```json
+SUCCESS
+{
+  "code": 200,
+  "message": "OK",
+  "result": {
+    "admin": {
+      "id": 16,
+      "email": "admin@gatepass.com",
+      "updated_at": "2022-06-30T12:42:13.770Z",
+      "created_at": "2022-06-30T12:42:13.770Z"
+    }
+  }
+}
+```
+```json
+FAIL
+- 특정 값이 들어오지 않은 경우
+{
+  "code": 400,
+  "message": "some value is invalid"
+}
+
+- 동일한 email을 가진 관리자가 있을 경우
+{
+  "code": 409,
+  "message": "The admin(16) already exist"
 }
 ```
